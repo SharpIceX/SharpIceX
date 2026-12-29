@@ -12,8 +12,8 @@ jobs:
             contents: write
 
         steps:
-            - name: 迁出代码
-              uses: actions/checkout@v7
+            - name: 检出代码
+              uses: actions/checkout@v4
 
             - name: 生成语言卡片
               uses: stats-organization/github-readme-stats-action@v2
@@ -23,12 +23,20 @@ jobs:
                   path: generate/language.svg
                   token: ${{ secrets.GITHUB_TOKEN }}
 
+            - name: 生成所有语言卡片
+              uses: stats-organization/github-readme-stats-action@v2
+              with:
+                  card: top-langs
+                  options: username=${{ github.repository_owner }}&hide_border=true&layout=compact&langs_count=10&theme=radical&card_width=350
+                  path: generate/all_language.svg
+                  token: ${{ secrets.GITHUB_TOKEN }}
+
             - name: 提交变更
               run: |
                   git config user.name "github-actions"
                   git config user.email "github-actions@users.noreply.github.com"
-                  git add generate/language.svg
-                  if ! git diff --quiet HEAD -- generate/language.svg; then
+                  git add generate/language.svg generate/all_language.svg
+                  if ! git diff --cached --quiet; then
                     git commit -m "Update README cards"
                     git push
                   else
