@@ -4,9 +4,6 @@
   <a href="https://github.com/SharpIceX">
     <img src="./generate/language.svg" />
   </a>
-  <a href="https://github.com/SharpIceX">
-    <img src="./generate/all_language.svg" />
-  </a>
 </p>
 
 <p align="center">
